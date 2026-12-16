@@ -1,0 +1,142 @@
+{
+  "started_at": "2026-12-17T06:07:17+09:00",
+  "page": "/workspace/disquiet-tool/index.html",
+  "passed": 7,
+  "failed": 0,
+  "total": 7,
+  "all_passed": true,
+  "tests": [
+    {
+      "name": "A. 중복 3행 포함 10행 CSV — 전체 열 기준 중복 제거",
+      "passed": true,
+      "detail": "입력 10행 → 출력 7행, 중복 3행 제거, 화면 표 7행",
+      "numbers": {
+        "input_rows": 10,
+        "output_rows": 7,
+        "removed_duplicates": 3,
+        "preview_rows": 7,
+        "note": "10행 중 3행이 줄어 7행이 되었습니다. 중복은 [이름, 부서, 이메일, 입사일] 열 기준으로 비교했습니다."
+      }
+    },
+    {
+      "name": "A-2. 선택한 열(부서) 기준 중복 제거",
+      "passed": true,
+      "detail": "입력 10행 → 출력 5행, 중복 5행 제거, 남은 부서 ['영업팀', '마케팅팀', '개발팀', '인사팀', '재무팀']",
+      "numbers": {
+        "input_rows": 10,
+        "output_rows": 5,
+        "removed_duplicates": 5
+      }
+    },
+    {
+      "name": "B. 쉼표·따옴표로 깨진 CSV 복구",
+      "passed": true,
+      "detail": "입력 5행 → 출력 5행(4열), CSV 복구 1건. 단순 쉼표 분리(split)로는 행별 열 수가 [4, 6, 5, 5, 4, 5]로 어긋나지만 따옴표 인식 파서는 모두 4열",
+      "numbers": {
+        "input_rows": 5,
+        "output_rows": 5,
+        "repaired_rows": 1,
+        "columns": 4,
+        "naive_split_column_counts": [
+          4,
+          6,
+          5,
+          5,
+          4,
+          5
+        ],
+        "output_rows_data": [
+          [
+            "무선 키보드, 블랙",
+            "기본",
+            "32900",
+            "배송비 별도, 제주 제외"
+          ],
+          [
+            "USB-C 케이블 2m",
+            "1개, \"특가\" 세트",
+            "5900",
+            "재고 있음"
+          ],
+          [
+            "마우스 패드",
+            "대형, 90x40cm",
+            "12900",
+            "선물 포장 \"가능\""
+          ],
+          [
+            "모니터 받침대",
+            "원목",
+            "24900",
+            "조립 필요"
+          ],
+          [
+            "스탠드 조명",
+            "화이트",
+            "19900",
+            "서울, 강남 배송"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "B-2. 결과 CSV 다운로드(UTF-8 BOM) 내용 일치",
+      "passed": true,
+      "detail": "다운로드 파일 표_정리_결과.csv, 5개 데이터 행, 헤더+행 모두 화면 결과와 일치",
+      "numbers": {
+        "download_rows": 5,
+        "bom": true,
+        "filename": "표_정리_결과.csv"
+      }
+    },
+    {
+      "name": "C. 빈칸·공백 섞인 탭 표 — 탭 자동 감지 + 공백 정리 + 빈 행 삭제 + 날짜·전화번호 통일",
+      "passed": true,
+      "detail": "탭 구분 자동 감지, 입력 4행(공백뿐인 행 포함) → 출력 3행, 빈 행 1개 삭제, 날짜 3개·전화번호 3개 형식 통일",
+      "numbers": {
+        "input_rows": 4,
+        "output_rows": 3,
+        "empty_rows_removed": 1,
+        "repaired_rows": 0,
+        "delimiter": "tab",
+        "input_info": "탭 구분 · 5행 감지",
+        "output_rows_data": [
+          [
+            "김민수",
+            "010-1234-5678",
+            "2024-03-02",
+            "영업팀 신규"
+          ],
+          [
+            "이지은",
+            "010-1234-5678",
+            "2024-11-05",
+            ""
+          ],
+          [
+            "박서준",
+            "010-1234-5678",
+            "2023-11-15",
+            "신규 고객"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "D. 모바일(390px) 반응형 — 가로 넘침 없음",
+      "passed": true,
+      "detail": "390px 뷰포트에서 가로 넘침 0px",
+      "numbers": {
+        "overflow_px": 0
+      }
+    },
+    {
+      "name": "E. 페이지 스크립트 오류 없음",
+      "passed": true,
+      "detail": "pageerror 0건",
+      "numbers": {
+        "page_errors": []
+      }
+    }
+  ]
+}
