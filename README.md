@@ -28,7 +28,7 @@
 ## 테스트
 
 ```bash
-python3 disquiet-tool/test/run_tests.py   # Playwright(headless Chromium) 필요
+python3 test/run_tests.py   # 저장소 루트에서 실행, Playwright(headless Chromium) 필요
 ```
 
 표본: (a) 중복 3행 포함 10행 CSV → 7행, (b) 쉼표·따옴표로 깨진 CSV 5행 → 4열 5행, (c) 빈칸·공백 섞인 탭 표 4행 → 3행. 최신 결과는 [`test/results.md`](test/results.md) 참고.
